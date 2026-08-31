@@ -6,365 +6,242 @@
 <title>J S Locksmiths East Grinstead | Local Locksmith Services</title>
 <meta name="description" content="Trusted locksmith in East Grinstead, RH19. Emergency lockouts, lock repairs, and key services. Friendly, fair pricing. Call 01342 313184.">
 <style>
-  :root {
-    --primary: #D4AF37;
-    --bg: #1A1A1A;
-    --text: #FFFFFF;
+  :root{
+    --gold: #D4AF37;
+    --bg: #1a1a1a;
+    --text: #e8e8e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--bg);
+    color:var(--text);
+    font-family:'Open Sans', Arial, sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Roboto Condensed', Arial, sans-serif;
+    color:var(--gold);
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+  }
+  a{color:var(--gold);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  header.site-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.2rem 2rem;
+    background:#111;
+    border-bottom:2px solid var(--gold);
+    position:sticky;
+    top:0;
+    z-index:100;
+    flex-wrap:wrap;
+  }
+  .logo{
+    font-family:'Roboto Condensed', Arial, sans-serif;
+    font-size:1.4rem;
+    color:var(--gold);
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  nav ul{
+    display:flex;
+    list-style:none;
+    gap:1.5rem;
+  }
+  nav a{
+    color:var(--text);
+    font-weight:600;
+    font-size:0.95rem;
+    text-transform:uppercase;
+  }
+  nav a:hover{color:var(--gold);}
+
+  .hero{
+    position:relative;
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    background:
+      linear-gradient(120deg, rgba(26,26,26,0.92) 40%, rgba(26,26,26,0.55) 100%),
+      url('https://images.pexels.com/photos/792034/pexels-photo-792034.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') center right / cover no-repeat;
+    padding:4rem 2rem;
+  }
+  .hero-content{
+    max-width:600px;
+  }
+  .hero-content h1{
+    font-size:2.6rem;
+    line-height:1.2;
+    margin-bottom:1rem;
+  }
+  .hero-content p.tagline{
+    font-size:1.3rem;
+    color:var(--text);
+    margin-bottom:2rem;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--gold);
+    color:#1a1a1a;
+    padding:0.9rem 1.8rem;
+    font-weight:700;
+    text-transform:uppercase;
+    border-radius:3px;
+    letter-spacing:1px;
+    transition:opacity 0.2s;
+  }
+  .btn:hover{
+    opacity:0.85;
+    text-decoration:none;
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  section{
+    padding:4rem 2rem;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  section h2{
+    font-size:2rem;
+    margin-bottom:1.5rem;
+    border-left:4px solid var(--gold);
+    padding-left:0.8rem;
   }
 
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: 'Open Sans', Arial, sans-serif;
-    line-height: 1.6;
+  .about-section{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:2.5rem;
+    align-items:center;
+  }
+  .about-section img{
+    width:100%;
+    border-radius:4px;
+    border:2px solid var(--gold);
+    display:block;
+  }
+  .about-section p{
+    font-size:1.05rem;
   }
 
-  h1, h2, h3 {
-    font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
-    letter-spacing: 0.5px;
+  .services-section{
+    background:#141414;
+    border-top:1px solid #333;
+    border-bottom:1px solid #333;
+  }
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2rem;
+    margin-top:2rem;
+  }
+  .service-card{
+    background:#1f1f1f;
+    border:1px solid #333;
+    border-radius:6px;
+    overflow:hidden;
+    transition:transform 0.2s, border-color 0.2s;
+  }
+  .service-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--gold);
+  }
+  .service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+    border-bottom:2px solid var(--gold);
+  }
+  .service-card-body{
+    padding:1.2rem 1.4rem;
+  }
+  .service-card h3{
+    font-size:1.2rem;
+    margin-bottom:0.5rem;
+  }
+  .service-card p{
+    font-size:0.95rem;
+    color:#c9c9c9;
   }
 
-  a {
-    color: var(--primary);
+  .cta-strip{
+    background:linear-gradient(90deg, #111, #1a1a1a);
+    text-align:center;
+    border-top:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+  }
+  .cta-strip h2{
+    display:inline-block;
+    border-left:none;
+    padding-left:0;
+  }
+  .cta-strip p{
+    font-size:1.15rem;
+    margin-bottom:1.5rem;
   }
 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
+  .contact-section{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.5rem;
+    align-items:start;
+  }
+  .contact-details{
+    background:#141414;
+    border:1px solid #333;
+    border-left:4px solid var(--gold);
+    padding:2rem;
+    border-radius:4px;
+  }
+  .contact-details h3{
+    font-size:1.3rem;
+    margin-bottom:1rem;
+  }
+  .contact-details p{
+    margin-bottom:0.8rem;
+    font-size:1.05rem;
+  }
+  .contact-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:4px;
+    border:2px solid var(--gold);
+    min-height:280px;
   }
 
-  header.site-header {
-    position: sticky;
-    top: 0;
-    background-color: #0F0F0F;
-    border-bottom: 1px solid var(--primary);
-    z-index: 100;
+  footer{
+    text-align:center;
+    padding:1.5rem;
+    background:#111;
+    border-top:1px solid #333;
+    font-size:0.85rem;
+    color:#999;
   }
 
-  .nav-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 24px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .brand {
-    font-family: 'Roboto Condensed', sans-serif;
-    font-size: 1.4rem;
-    color: var(--primary);
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-
-  nav a.call-btn {
-    background-color: var(--primary);
-    color: #1A1A1A;
-    padding: 10px 20px;
-    border-radius: 3px;
-    font-weight: 700;
-    text-decoration: none;
-    font-family: 'Roboto Condensed', sans-serif;
-  }
-
-  /* Hero - trust-focused, full image background with overlay */
-  .hero {
-    position: relative;
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    background-image: linear-gradient(rgba(15,15,15,0.75), rgba(26,26,26,0.9)), url('https://images.pexels.com/photos/35578808/pexels-photo-35578808.jpeg?auto=compress&cs=tinysrgb&h=650&w=940');
-    background-size: cover;
-    background-position: center;
-  }
-
-  .hero-content {
-    max-width: 700px;
-    padding: 40px 24px;
-  }
-
-  .hero h1 {
-    font-size: 2.6rem;
-    line-height: 1.2;
-    margin-bottom: 16px;
-    color: var(--text);
-    border-left: 4px solid var(--primary);
-    padding-left: 20px;
-  }
-
-  .hero .tagline {
-    font-size: 1.3rem;
-    color: var(--primary);
-    margin-bottom: 28px;
-    font-style: italic;
-  }
-
-  .hero-buttons {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 14px 28px;
-    border-radius: 3px;
-    text-decoration: none;
-    font-weight: 700;
-    font-family: 'Roboto Condensed', sans-serif;
-    font-size: 1.05rem;
-  }
-
-  .btn-primary {
-    background-color: var(--primary);
-    color: #1A1A1A;
-  }
-
-  .btn-outline {
-    border: 2px solid var(--primary);
-    color: var(--primary);
-  }
-
-  /* Trust bar */
-  .trust-bar {
-    background-color: #0F0F0F;
-    padding: 20px 0;
-    border-bottom: 1px solid #2a2a2a;
-  }
-
-  .trust-bar .container {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 16px;
-    text-align: center;
-  }
-
-  .trust-item {
-    font-family: 'Roboto Condensed', sans-serif;
-    color: var(--primary);
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  /* About section with image side by side */
-  .about-section {
-    padding: 80px 0;
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .about-grid img {
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
-    border: 3px solid var(--primary);
-    border-radius: 4px;
-  }
-
-  .about-text h2 {
-    font-size: 2rem;
-    color: var(--primary);
-    margin-bottom: 20px;
-  }
-
-  .about-text p {
-    margin-bottom: 16px;
-    font-size: 1.05rem;
-  }
-
-  /* Services / hardware close-up gallery */
-  .gallery-section {
-    background-color: #0F0F0F;
-    padding: 80px 0;
-    border-top: 1px solid #2a2a2a;
-    border-bottom: 1px solid #2a2a2a;
-  }
-
-  .gallery-section h2 {
-    text-align: center;
-    color: var(--primary);
-    font-size: 2rem;
-    margin-bottom: 12px;
-  }
-
-  .gallery-sub {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto 48px;
-    color: #cccccc;
-  }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
-
-  .gallery-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 4px;
-    border: 1px solid var(--primary);
-  }
-
-  .gallery-item img {
-    width: 100%;
-    height: 340px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.05);
-  }
-
-  .gallery-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(transparent, rgba(0,0,0,0.85));
-    padding: 40px 16px 12px;
-    font-family: 'Roboto Condensed', sans-serif;
-    color: var(--primary);
-    font-size: 1.1rem;
-  }
-
-  /* Why choose us / features */
-  .features-section {
-    padding: 80px 0;
-  }
-
-  .features-section h2 {
-    text-align: center;
-    color: var(--primary);
-    font-size: 2rem;
-    margin-bottom: 48px;
-  }
-
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-
-  .feature-card {
-    background-color: #0F0F0F;
-    padding: 32px 24px;
-    border-radius: 4px;
-    border-top: 3px solid var(--primary);
-    text-align: center;
-  }
-
-  .feature-card h3 {
-    color: var(--primary);
-    margin-bottom: 12px;
-    font-size: 1.3rem;
-  }
-
-  /* Contact / CTA section */
-  .contact-section {
-    background-color: #0F0F0F;
-    padding: 80px 0;
-    border-top: 1px solid #2a2a2a;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-
-  .contact-info h2 {
-    color: var(--primary);
-    font-size: 2rem;
-    margin-bottom: 20px;
-  }
-
-  .contact-info p {
-    font-size: 1.15rem;
-    margin-bottom: 12px;
-  }
-
-  .contact-info a {
-    color: var(--text);
-    text-decoration: underline;
-  }
-
-  .cta-box {
-    background-color: var(--bg);
-    border: 2px solid var(--primary);
-    border-radius: 6px;
-    padding: 40px;
-    text-align: center;
-  }
-
-  .cta-box p {
-    font-size: 1.1rem;
-    margin-bottom: 24px;
-  }
-
-  .hours-badge {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 8px 16px;
-    border: 1px solid var(--primary);
-    border-radius: 20px;
-    color: var(--primary);
-    font-size: 0.9rem;
-  }
-
-  footer {
-    background-color: #0F0F0F;
-    text-align: center;
-    padding: 24px;
-    font-size: 0.85rem;
-    color: #999999;
-    border-top: 1px solid #2a2a2a;
-  }
-
-  footer a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-
-  @media (max-width: 800px) {
-    .about-grid,
-    .contact-grid {
-      grid-template-columns: 1fr;
+  @media(max-width:800px){
+    .about-section, .services-grid, .contact-section{
+      grid-template-columns:1fr;
     }
-
-    .gallery-grid {
-      grid-template-columns: 1fr;
+    .hero{
+      background-position:center;
+      min-height:60vh;
     }
-
-    .features-grid {
-      grid-template-columns: 1fr;
+    .hero-content h1{
+      font-size:2rem;
     }
-
-    .hero h1 {
-      font-size: 2rem;
+    nav ul{
+      gap:1rem;
+      flex-wrap:wrap;
     }
-
-    .trust-bar .container {
-      flex-direction: column;
+    header.site-header{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0.8rem;
     }
   }
 </style>
@@ -372,99 +249,80 @@
 <body>
 
 <header class="site-header">
-  <div class="nav-inner">
-    <div class="brand">J S Locksmiths</div>
-    <a class="call-btn" href="tel:01342313184">Call 01342 313184</a>
-  </div>
+  <div class="logo">J S Locksmiths</div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="container hero-content">
+<section class="hero" id="top">
+  <div class="hero-content">
     <h1>J S Locksmiths – Local, Trusted locksmith services in East Grinstead</h1>
     <p class="tagline">Expert locksmith help when you need it most</p>
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="tel:01342313184">Call 01342 313184</a>
-      <a class="btn btn-outline" href="mailto:js_locksmiths@outlook.com">Email Us</a>
-    </div>
+    <a class="btn" href="#contact">Get In Touch</a>
   </div>
 </section>
 
-<div class="trust-bar">
-  <div class="container">
-    <span class="trust-item">Emergency Call-Outs</span>
-    <span class="trust-item">Fair Pricing</span>
-    <span class="trust-item">Open Monday – Saturday</span>
-    <span class="trust-item">East Grinstead Based</span>
+<section class="about-section" id="about">
+  <div>
+    <h2>About Us</h2>
+    <p>Based on King Street in East Grinstead, J S Locksmiths offers reliable locksmith services for homes, businesses, and vehicles. Whether you're locked out, need lock repairs, or require expert advice, we're here to help. Our customers consistently praise our friendly, helpful approach and fair pricing—from emergency call-outs to door handle repairs and car key solutions. We're open Monday to Saturday, and available when you need us.</p>
   </div>
-</div>
-
-<section class="about-section">
-  <div class="container about-grid">
-    <img src="https://images.pexels.com/photos/34286675/pexels-photo-34286675.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Locksmith at work fitting a lock">
-    <div class="about-text">
-      <h2>About J S Locksmiths</h2>
-      <p>Based on King Street in East Grinstead, J S Locksmiths offers reliable locksmith services for homes, businesses, and vehicles. Whether you're locked out, need lock repairs, or require expert advice, we're here to help.</p>
-      <p>Our customers consistently praise our friendly, helpful approach and fair pricing—from emergency call-outs to door handle repairs and car key solutions. We're open Monday to Saturday, and available when you need us.</p>
-    </div>
-  </div>
+  <img src="https://images.pexels.com/photos/35578808/pexels-photo-35578808.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Locksmith working on modern lock mechanism">
 </section>
 
-<section class="gallery-section">
-  <div class="container">
-    <h2>Our Work</h2>
-    <p class="gallery-sub">A closer look at the hardware and craftsmanship behind every job we do—for homes and businesses alike.</p>
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="https://images.pexels.com/photos/35578808/pexels-photo-35578808.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Professional locksmith at work on a door lock">
-        <div class="gallery-caption">Professional Locksmith Service</div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.pexels.com/photos/28119421/pexels-photo-28119421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Close-up of security hardware and lock mechanism">
-        <div class="gallery-caption">Security Hardware Close-Up</div>
+<section class="services-section" id="services">
+  <h2>What We Do</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/792034/pexels-photo-792034.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Professional locksmith at work">
+      <div class="service-card-body">
+        <h3>Emergency Call-Outs</h3>
+        <p>Locked out? We're available when you need us most, offering prompt and reliable emergency locksmith help.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="features-section">
-  <div class="container">
-    <h2>Why Choose Us</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>Emergency Lockouts</h3>
-        <p>Locked out of your home, business, or vehicle? We're here to help when you need it most.</p>
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/28119421/pexels-photo-28119421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Security hardware and lock hardware close-up">
+      <div class="service-card-body">
+        <h3>Lock Repairs & Door Handles</h3>
+        <p>From door handle repairs to full lock replacements, we handle it all with fair, transparent pricing.</p>
       </div>
-      <div class="feature-card">
-        <h3>Lock Repairs</h3>
-        <p>From door handle repairs to full lock replacements, our expert advice keeps you secure.</p>
-      </div>
-      <div class="feature-card">
+    </div>
+    <div class="service-card">
+      <img src="https://images.pexels.com/photos/35578808/pexels-photo-35578808.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Hands working with locksmith tools">
+      <div class="service-card-body">
         <h3>Car Key Solutions</h3>
-        <p>Reliable car key services delivered with the same friendly, fair-priced approach.</p>
+        <p>Vehicle lock and key issues sorted with expert advice and a friendly, helpful approach.</p>
       </div>
     </div>
   </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Get Help Today</h2>
+  <p>Call 01342 313184 or email js_locksmiths@outlook.com to get in touch</p>
+  <a class="btn" href="mailto:js_locksmiths@outlook.com">Email Us</a>
 </section>
 
 <section class="contact-section" id="contact">
-  <div class="container contact-grid">
-    <div class="contact-info">
-      <h2>Get In Touch</h2>
-      <p>📍 1 King St, East Grinstead RH19 3DH, UK</p>
-      <p>📞 <a href="tel:01342313184">01342 313184</a></p>
-      <p>✉️ <a href="mailto:js_locksmiths@outlook.com">js_locksmiths@outlook.com</a></p>
-      <span class="hours-badge">Open Monday to Saturday</span>
-    </div>
-    <div class="cta-box">
-      <h3>Ready to get help?</h3>
-      <p>Call 01342 313184 or email js_locksmiths@outlook.com to get in touch</p>
-      <a class="btn btn-primary" href="tel:01342313184">Call Now</a>
-    </div>
+  <div class="contact-details">
+    <h3>Contact J S Locksmiths</h3>
+    <p><strong>Address:</strong> 1 King St, East Grinstead RH19 3DH, UK</p>
+    <p><strong>Phone:</strong> <a href="tel:01342313184">01342 313184</a></p>
+    <p><strong>Email:</strong> <a href="mailto:js_locksmiths@outlook.com">js_locksmiths@outlook.com</a></p>
+    <p>Open Monday to Saturday, and available when you need us.</p>
+  </div>
+  <div class="contact-image">
+    <img src="https://images.pexels.com/photos/28119421/pexels-photo-28119421.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Close-up of security hardware and modern lock">
   </div>
 </section>
 
 <footer>
-  Speculative demo site built by STRIDE — <a href="https://stridetechnology.co.uk">stridetechnology.co.uk</a>
+  Speculative demo site built by STRIDE — stridetechnology.co.uk
 </footer>
 
 </body>
